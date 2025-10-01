@@ -1,0 +1,24 @@
+<div class="container py-3">
+  <h1>RT</h1>
+  <p class="text-muted">Type a name and message to chat in realtime.</p>
+
+  <div class="mb-3 d-flex gap-2">
+    <input class="form-control" placeholder="Your name" [(ngModel)]="user" />
+    <input class="form-control" placeholder="Type a message" [(ngModel)]="text" (keyup.enter)="send()" />
+    <button class="btn btn-primary" (click)="send()">Send</button>
+  </div>
+
+  <div class="list-group">
+    <div class="list-group-item" *ngFor="let m of messages">
+      <div class="small text-muted">{{ m.sentAt | date:'shortTime' }} • {{ m.senderId }}</div>
+      <div>{{ m.content }}</div>
+    </div>
+  </div>
+</div>
+<p>To help you get started, we've also set up:</p>
+<ul>
+  <li><strong>Client-side navigation</strong>. For example, click <em>Counter</em> then <em>Back</em> to return here.</li>
+  <li><strong>Angular CLI integration</strong>. In development mode, there's no need to run <code>ng serve</code>. It runs in the background automatically, so your client-side resources are dynamically built on demand and the page refreshes when you modify any file.</li>
+  <li><strong>Efficient production builds</strong>. In production mode, development-time features are disabled, and your <code>dotnet publish</code> configuration automatically invokes <code>ng build</code> to produce minified, ahead-of-time compiled JavaScript files.</li>
+</ul>
+<p>The <code>ClientApp</code> subdirectory is a standard Angular CLI application. If you open a command prompt in that directory, you can run any <code>ng</code> command (e.g., <code>ng test</code>), or use <code>npm</code> to install extra packages into it.</p>

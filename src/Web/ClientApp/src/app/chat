@@ -1,0 +1,41 @@
+import { Injectable } from '@angular/core';
+import * as signalR from '@microsoft/signalr';
+import { BehaviorSubject } from 'rxjs';
+
+export interface ChatMessage {
+  senderId?: string | null;
+  content?: string | null;
+  sentAt?: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class ChatService {
+  private hub?: signalR.HubConnection;
+  private messagesSubject = new BehaviorSubject<ChatMessage[]>([]);
+  messages$ = this.messagesSubject.asObservable();
+
+  start(): Promise<void> {
+    if (this.hub && this.hub.state === signalR.HubConnectionState.Connected) {
+      return Promise.resolve();
+    }
+
+    this.hub = new signalR.HubConnectionBuilder()
+      .withUrl('/chathub')
+      .withAutomaticReconnect()
+      .build();
+
+    this.hub.on('ReceiveMessage', (payload: ChatMessage) => {
+      const current = this.messagesSubject.value;
+      this.messagesSubject.next([...current, payload]);
+    });
+
+    return this.hub.start();
+  }
+
+  async send(user: string, text: string): Promise<void> {
+    if (!this.hub) await this.start();
+    await this.hub!.invoke('SendMessage', user, text);
+  }
+}
+
+
